@@ -1,0 +1,297 @@
+Canteen
+×
+Circle
+×
+Arc
+Get Started
+Overview
+Awards
+RFBs
+Research
+Judging
+Apply
+Agora Agents Hackathon
+In partnership with
+Circle
+&
+Arc
+Where AI agents make markets. A builder series for agents that trade, invest, create, and interface with markets — settled instantly on Arc with USDC.
+
+In classical Athens, the agora was the heart of the city — where citizens traded grain and oil, money-changers leaned on their tables, oracles were consulted, and news was made by the speaking of it. The original information-processing machine.
+
+Apply to build →
+See the RFBs ↓
+Format
+Online · 2 weeks
+Dates
+May 11 → May 25
+Settlement
+Arc · USDC
+Access
+Apply to join
+Plato's Academy mosaic from Pompeii — philosophers in dialogue under a tree
+Plato's Academy
+Pompeii · 1st c. BCE
+Hosts
+00
+The Agora Agents Hackathon is hosted by Canteen — a builder series for AI agents that trade, invest, create, and interface with markets, mediated by Arc, the stablecoin-native L1 from Circle.
+
+Canteen
+Canteen
+Host
+A research and technology firm operating at the intersection of crypto, AI, and payments. Hosts and curates the Agora Agents Hackathon.
+
+Circle
+Circle (NYSE: CRCL)
+Platform
+A global financial technology firm building the world's largest, most-widely used stablecoin network. Issuer of USDC and EURC.
+
+Arc
+Arc
+Settlement
+The purpose-built L1 blockchain from Circle. Serves as the Economic OS for the internet — where capital, humans, and machines coordinate.
+
+Get
+Started
+01
+01
+Join the Canteen Discord
+https://discord.gg/TGnyfKh23V
+Drop in and say hello — tell us who you are and what you're building. The Canteen team is around, and so are the other Arc builders.
+02
+Join the Arc builder Discord
+https://discord.com/invite/buildonarc
+Mention Canteen + Agora in the onboarding flow. If you get rejected or have trouble joining, ping @anuxhya in the Canteen Discord.
+03
+Install the ARC CLI
+uv tool install git+https://github.com/the-canteen-dev/ARC-cli
+⧉
+Includes RPC access to a Canteen-hosted Arc testnet, plus Arc repos and docs pre-bundled as agent context — so your coding agent can build against Arc out of the box.
+Check out the docs for more detail: https://arc-node.thecanteenapp.com/
+04
+Submit your project (link coming soon)
+You will need: a product demo (live working product), a founder pitch video (who you are, what you built and why), and a public link to your GitHub repo. You will also be asked traction questions — e.g. how many users you have onboarded and what user problems are you building for.
+Overview
+02
+The agora was where Athens did its thinking out loud. Prices, opinions, and news converged in one square because that's where the people were. Markets are still doing the same job today; they are the social technology by which a civilization aggregates knowledge and decides what things are worth.
+
+AI agents are the new citizens. They can monitor the agora around the clock, deliberate over thousands of signals, and act on the marginal one. This is the kind of continuous, comparative reasoning Aristotle described and that humans are too slow to perform across every market simultaneously. Treat the agora as substrate, treat your agent as a participant in it, and the right products start to suggest themselves.
+
+Arc gives this substrate the right physics. Sub-second deterministic finality means trades settle instantly and irreversibly — no waiting, no reorgs. ~$0.01 transaction fees paid in USDC (not volatile gas tokens) make high-frequency, low-margin strategies economical onchain for the first time. Money-changers had their tables; agents have Arc.
+
+Settlement
+Sub-second deterministic finality on Arc
+Cost per tx
+~$0.01 in USDC, not volatile gas
+Awards
+03
+$50k
+across four tiers, paid in cash or equivalent
+Grand Prizes
+$40k TOTAL
+1st place
+— $10k · 1 team
+2nd place
+— $7.5k × 2 teams · $15k total
+3rd place
+— $5k × 3 teams · $15k total
+Standout Teams
+$7.5k TOTAL
+10–12 teams demonstrating exceptional work, awarded in roughly equal shares (~$650–$750 per team). Not ranked within the cohort.
+
+Feedback Incentives
+$500 TOTAL
+For developers who provide the most useful product feedback on Circle's developer tooling — friction points, product improvements, and insights into developer experience.
+
+Easter Eggs
+$2k TOTAL
+Code-golf challenges, Discord puzzles, content creation challenges and assorted side quests scattered throughout! Designed for explorers.
+
+The School of Athens by Raphael — philosophers gathered under classical arches"All things are an exchange for fire, and fire for all things — even as wares for gold and gold for wares."
+The School of Athens
+Raffaello Sanzio · 1509–1511
+// Heraclitus, Fragment 90 · c. 500 BCE
+The
+Stack
+04
+Circle's developer platform on Arc. Use what you need — these are the primitives best suited for agents that touch markets. Each entry pairs Circle's product description with a hackathon-shaped use case.
+
+Developer docs · start here
+Arc Developer Docs
+→
+docs.arc.network
+Chain-level reference: network config, App Kit, sample apps, deployment.
+Circle Developer Docs
+→
+developers.circle.com
+Product docs for CCTP, Gateway, Wallets, Contracts, Paymaster, and the stablecoins.
+CCTP (Cross-Chain Transfer Protocol)
+Move USDC between supported blockchains.
+Use case: cross-chain arbitrage execution and multi-venue collateral rebalancing.
+Gateway
+Enable a unified USDC balance across chains, with sub-500ms cross-chain transfers.
+Use case: single-balance agents that act on any chain instantly — critical for arbitrage speed and multi-venue trading.
+
+Includes Nanopayments — gas-free USDC payments as small as $0.000001 via batched transactions, built for high-frequency agentic commerce.
+Wallets
+Embed secure wallets in any app.
+Use case: trading and betting accounts with automated key management for autonomous agents.
+Contracts
+Build and manage smart contracts.
+Use case: position management, liquidation protection, and hedging logic for onchain strategies.
+Paymaster
+Allow transaction fees in USDC.
+Use case: user-facing agent UX where every cost is denominated in USDC — no volatile gas tokens to source or budget around.
+USYC
+A tokenized money market fund.
+Use case: park idle capital in yield between trades, or use as risk-off allocation during high-volatility regimes.
+USDC & EURC
+The leading digital dollar and digital euro.
+Use case: native settlement on Arc, multi-currency markets, and FX-aware strategies that price events in the buyer's home currency.
+App Kit
+Drop-in components for common flows.
+
+Bridge — move USDC across blockchains in a few lines of code.
+Swap — exchange tokens on the same chain via a simple API.
+Send — transfer tokens between wallets in a single call.
+Unified Balance — combine USDC across chains into one balance.
+Reference implementations · Arc sample apps
+Open-source starting points for building on Arc with Circle developer tools — fork them, remix them, or use as scaffolding for your submission. Full index →
+
+Arc commerce
+— USDC payments for credit purchases.
+Arc multi-chain wallet
+— unified USDC balance and crosschain transfers.
+Arc escrow
+— AI-powered work validation and USDC settlement.
+Arc fintech
+— multichain treasury with crosschain capital movement.
+Arc p2p payments
+— seamless, gasless peer-to-peer payments on Arc.
+Requests
+for Builders
+05
+RFBs — Requests for Builders — are our version of YC's Requests for Startups. Six open problems we think are worth solving in the spirit of the agora. These aren't tracks. If one excites you, treat it as extra validation to dive in — but you don't need to work on any of these to participate. Build something adjacent, or surprise us. The best submissions are always what you care most about.
+
+
+RFB 01
+Perpetual Futures Trading Agent
+24/7 monitoring, split-second leverage decisions, autonomous liquidation protection.
+
+RFB 02
+Prediction Market Trader Intelligence
+Find +EV bets across noisy news, data, and sentiment. Size positions properly.
+
+RFB 03
+Prediction Market Verticals
+Geopolitics, macro, institutional, private. The markets that should exist but don't.
+
+RFB 04
+Adaptive Portfolio Manager
+Constant rebalancing, regime detection, tax optimization. Tedious for humans; cross-chain.
+
+RFB 05
+Cross-Platform Arbitrage Agent
+Discrepancies vanish in seconds. Detect, route, execute — survive slippage.
+
+RFB 06
+Social Trading Intelligence
+Most copy-traders mirror leaders blindly. AI selects, weights, and monitors.
+Voices
+from the Agora
+“All things that are exchanged must be somehow comparable.”
+Aristotle
+Nicomachean Ethics · Book V
+// on price discovery
+“Is not he a benefactor who reduces the inequalities and disproportions of goods to equality and proportion?”
+Plato
+Laws · Book XI
+// on arbitrage as public good
+“The agora is, as it were, the heart of the city.”
+Aristotle
+Politics · Book VII
+// on the marketplace as substrate
+Research
+06
+Research that points directly to buildable products. Hacks, hooks, and angles where Arc's ~$0.01 fees and sub-second finality unlock something that wasn't economical before. Read more about our take on the prediction market stack here.
+
+01
+Trading-R1 — Reasoning traces as the product
+Wang et al., 2025 · Tauric Research
+Trading-R1 is a large-scale financial reasoning model mirroring the DeepSeek-R1 design — its value is the reasoning trace, not the trade, which makes the trace itself the product. With Arc's ~$0.01 fees, the full reasoning trace can be hashed and pinned (trace to IPFS / Irys, hash on Arc) without eroding PnL. That unlocks a new market type: bets on which reasoning patterns converge to profit, with TradingAgents v0.2.4's structured outputs (Trader / Research Manager / Portfolio Manager all emit JSON-schema'd reasoning) as the machine-readable substrate.
+
+arxiv.org/abs/2509.11420
+Ties to RFB 06 — Social Trading Intelligence. Copy-trading has always been a proxy for intelligence and access. What people actually want to copy is how someone thinks — which traces finally make legible and Arc finally makes affordable to publish.
+
+02
+Builder codes as every LLM agent's monetization layer
+Polymarket V2 · Builder spec
+Builder codes let an agent that recommends a bet take a cut of every fill that originates from its recommendation — no custody, no token, just on-chain attribution. Every trading agent today is unmonetized: the framework gives picks, the user trades them somewhere else. The hack: a thin "agent-as-builder" wrapper that registers any agent framework as a Polymarket V2 builder, exposes its structured outputs as a signed feed, and earns USDC builder fees per fill — Arc's ~$0.01 fees make per-pick economics work at retail size.
+
+docs.polymarket.com/trading/clients/builder
+Ties to RFB 02 — Prediction Market Trader Intelligence. This is the actual answer to "how does InsightAgent make money?" — not subscription, builder fees.
+
+03
+Freqtrade's bot blacklist as a tradable oracle
+iterativv / NostalgiaForInfinity
+Buried in the metadata of NostalgiaForInfinity — a strategy for Freqtrade — is a finding most people miss: many commits are iterativv adding meme-coins to the blacklist — BLUM, MONPRO, UXLINK, IZI, YZY, BSY, WAT, RAIN. This is (likely) a single human doing real-time, high-frequency rugpull detection with a public commit log, currently free. The hack: parse the NFI commit feed, mint each blacklist addition as a signed Arc event ("iterativv-blacklisted-X at block N"), and seed a prediction market vertical of "will [coin] lose >50% in 7 days". Sub-second finality matters because the blacklist signal front-runs the rug — the market needs to open in the same block iterativv pushes.
+
+github.com/iterativv/NostalgiaForInfinity
+Ties to RFB 03 — Prediction Market Verticals. A vertical of rugpull markets where the resolution signal is a maintainer with provable track record, not an oracle committee.
+
+04
+Translation as a source of alpha
+Wang et al., 2025 · TradingAgents
+TradingAgents-CN, AlpacaTradingAgent, and the original TauricResearch/TradingAgents library are all reskins of the same architecture; what differs is which data sources their locale's investors trust. The framework is interchangeable; the translation layer is the moat. Polymarket only operates in English-language US events because translating Mandarin macro news into a well-formed prediction market question is the bottleneck. The hack: a market where agents bid in USDC for the right to translate a non-English news event into a Polymarket-shaped question, with builder fees flowing back to the translator on every fill that originates from their question.
+
+arxiv.org/pdf/2412.20138
+Ties to RFB 03 — Prediction Market Verticals. The actual mechanism for emerging-markets prediction verticals — pay translators per-fill, not per-translation.
+
+05
+Hyperliquid whale cross-migration index token
+Hyperliquid · historical data
+Top HL whales migrate across forks (Aster, Polynomial, etc.). The hack: an Arc-native ERC-20 holding USDC that auto-rebalances exposure across HL forks based on top-trader migration. Each rebalance is a Gateway cross-chain move; weekly rebalances cost cents on Arc rather than dollars elsewhere. The rebalance signal is the research — "where smart money is currently trading." Buyers hold one token; the underlying is a live migration-tracking index.
+
+hyperliquid.gitbook.io/hyperliquid-docs/historical-data
+Ties to RFB 04 — Adaptive Portfolio Manager and RFB 06 — Social Trading Intelligence. A portfolio product whose allocation rule is itself a copy-trading insight.
+
+06
+Slash-bonded leaderboard copy-trading
+Nansen · HL leaderboard API
+HL leaderboard rank may not persist out-of-sample. The hack: a USDC performance bond on Arc for a given whale that users can stake alongside. A smart contract reads leaderboard rank via oracle; if the leader falls below a defined threshold, the bond slashes proportionally and the slash settles in under a second. The research output (the empirical decay function) becomes the smart-contract slash schedule directly. Arc's cheap fees mean this works at retail follower size, whereas on other chains the gas would erode the bond.
+
+docs.nansen.ai/api/hyperliquid/hyperliquid-leaderboard
+Ties to RFB 06 — Social Trading Intelligence. Copy-trading with skin in the game on the leader, not just the follower.
+
+How we
+judge
+07
+We weigh agency and traction equally. Real users matter, real decisions matter, and we want to see both. These weightings are recommendations — judges have the final say, and the best projects tend to break the rules.
+
+30%
+Agentic Sophistication
+How much does the AI actually decide vs just automate? Full autonomy beats meaningful agency beats AI-flavored automation.
+30%
+Traction
+Real users, real transactions, real volume during the event window. Great founders ship and get users in two weeks.
+20%
+Circle tool usage
+Creative and effective use of the Circle developer platform. Wallets, CCTP, Gateway, App Kit, Contracts, USYC, USDC.
+20%
+Innovation
+Novel approaches, emergent behavior, research insight. New territory beats polished re-runs.
+Apply
+08
+Build agents
+that move markets.
+Two weeks, six RFBs, real users. Real settlement on Arc. If you're building an agent that trades, join us!
+
+Apply to build →
+Read the RFBs ↓
+Agora Agents Hackathon · Canteen × Circle · 2026
+Canteen
+×
+Circle
+×
+Arc
+thecanteenapp.com

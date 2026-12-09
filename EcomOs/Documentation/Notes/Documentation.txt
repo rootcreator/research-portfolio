@@ -1,0 +1,113 @@
+# AgentOS: Sovereign Financial Intelligence Runtime
+
+## 1. What it Does
+AgentOS is an "Autonomous Financial Sovereign"—a self-governing intelligence engine designed to manage digital assets and execute financial strategies with institutional precision. 
+
+*   **Market Sensing**: Continuously monitors the global financial pulse (Equities, Crypto, Social, Geopolitical).
+*   **Alpha Discovery**: Identifies market-moving narratives and fundamental shifts before they are priced in.
+*   **Risk Mitigation**: Autonomously hedges against geopolitical risk and blocks malicious on-chain activity.
+*   **Treasury Management**: Handles industrial-grade stablecoin settlement and perpetual futures positioning.
+
+---
+
+## 2. How it Functions (The Execution Loop)
+The system operates on a continuous, 5-stage deterministic loop:
+
+### Step 1: Sense (The Intelligence Array)
+The system ingests raw signals from 20+ sources (e.g., a Twitter sentiment spike + a Hyperliquid funding surge + a GDELT geopolitical alert).
+
+### Step 2: Synthesize (The Social Intelligence Agent)
+The **Social Intelligence Agent** uses **OpenRouter** reasoning to "Read between the lines," correlating these disparate signals into a coherent market narrative (e.g., "Narrative detected: Institutional accumulation of USDC on Arc Network").
+
+### Step 3: Strategize (The Planner & Research Agents)
+The **Planner Agent** designs a multi-step workflow. The **Research Agent** performs a deep-dive audit using **SEC Filings (FMP)** and **Dune Analytics** to validate the opportunity.
+
+### Step 4: Safeguard (The Governance Shield)
+Before any action is taken, the **Safety Service** performs a mandatory dual-audit:
+*   **TRM Labs** checks the destination for risk/compliance.
+*   **Blockaid** simulates the transaction to ensure no malicious behavior or treasury drain occurs.
+
+### Step 5: Settle (The Execution Layer)
+Once cleared, the **Execution Agent** routes the transaction via **0x (Swaps)** or **Hyperliquid (Perps)**, settling the value on the **Arc Network** using **Circle's** programmable infrastructure.
+
+---
+
+## 3. Core Architecture
+AgentOS is built as a modular monolith with an asynchronous, event-driven core.
+
+*   **Backend**: Django (Python) with Daphne (ASGI) for real-time WebSocket streaming.
+*   **Database**: PostgreSQL with `pgvector` for long-term semantic memory.
+*   **Orchestration**: A hierarchical agent model (Planner -> Research/Social -> Risk -> Execution).
+*   **Real-time Trace**: Live broadcasting of agent "thoughts" and reasoning logs via WebSockets.
+
+---
+
+## 2. The Intelligence Array (Phase 4)
+The system consumes data from over 20+ institutional, social, and on-chain sources:
+
+*   **Market Intelligence**: Alpaca (Equities), Polygon.io (Low-latency Stocks), Hyperliquid L1 (Perps/OI/Funding).
+*   **On-Chain Analytics**: Moralis (Forensic Indexing), Dune Analytics (Custom SQL), DeBank (Portfolio TVL).
+*   **Narrative Detection**: X/Twitter (Sentiment), Reddit (Trends), Discord/Telegram (Signal Ingestion).
+*   **Global Macro**: GDELT Project (Geopolitical Events), NewsAPI (Macro Headlines), FMP (SEC Filings/Earnings).
+*   **Prediction Markets**: Polymarket (Geopolitical Hedging).
+
+---
+
+## 3. Autonomous Execution & Liquidity (The Action Layer)
+Agents execute high-performance economic tasks with institutional precision. The system does not just "transfer" funds; it executes complex financial workflows:
+
+### A. Yield & Narrative Arbitrage
+*   **Execution**: Swaps via **0x API** and **Uniswap SDK**.
+*   **Task**: Automatically rebalancing the portfolio into assets trending in social sentiment (X/Reddit) or fundamental strength (SEC Filings).
+
+### B. Geopolitical & Macro Hedging
+*   **Execution**: Perpetual Futures on **Hyperliquid L1**.
+*   **Task**: Opening short positions or protective hedges when **Polymarket** or **GDELT** indicators signal an elevated regional risk score.
+
+### C. Cross-Chain Mobility
+*   **Execution**: Bridging via **Li.Fi** and **Socket API**.
+*   **Task**: Autonomously moving liquidity across chains (e.g., Ethereum to Arc) to follow yield opportunities or escape high-risk network conditions.
+
+### D. Institutional Settlement
+*   **Execution**: **Circle Programmable Wallets** and **Alchemy RPC**.
+*   **Task**: Handling large-scale USDC settlement, payroll-style distributions, and operational treasury rebalancing on the **Arc Network**.
+
+### E. Action Layer & Treasury Interface
+The Action Layer acts as the "Operator" of the Treasury "Vault." Its access is governed by the principle of least privilege:
+*   **Direct Settlement**: Executes high-frequency, low-value rebalancing directly using **Circle Programmable Wallets**.
+*   **Collateralization**: Autonomously manages the deployment of treasury assets as collateral for market-hedging positions.
+*   **Multisig Escalation**: For transactions exceeding the **Governance Threshold**, the Action Layer creates a **Gnosis Safe Proposal** instead of executing directly.
+*   **Policy Checks**: Every movement is validated against **Spending Policies** (Volume, Frequency, and Destination whitelists).
+
+---
+
+## 4. Governance & Safety (The Shield)
+AgentOS operates under a "Fail-Closed" security architecture:
+
+*   **Simulation First**: Every transaction is sandboxed via **Blockaid** before reaching the network.
+*   **Risk Screening**: Mandatory wallet audits via **TRM Labs** and **Chainalysis**.
+*   **Circuit Breaker**: A global `SystemGovernanceState` kill switch to halt all activity instantly.
+*   **Multisig Control**: Integration with **Gnosis Safe** for high-value human-in-the-loop sign-off.
+
+---
+
+## 5. AI Reasoning (The Brain)
+Agents possess native reasoning capabilities powered by **OpenRouter**:
+
+*   **Multi-Model**: Access to GPT-4, Claude 3.5, Gemini, and Llama 3 via a single gateway.
+*   **Cost-Optimized**: Defaulted to **Free Models** (Gemini Flash) to ensure $0 reasoning overhead.
+*   **Long-term Memory**: Semantic recall of past experiences using Hugging Face embeddings and pgvector.
+
+---
+
+## 6. Setup & Environment
+To go live, populate the `.env` file with your API keys:
+
+1.  **Infrastructure**: ALCHEMY_API_KEY, CIRCLE_API_KEY.
+2.  **Intelligence**: OPENROUTER_API_KEY, FMP_API_KEY, TWITTER_BEARER_TOKEN.
+3.  **Safety**: BLOCKAID_API_KEY, TRM_API_KEY.
+4.  **Network**: Set `ARC_NETWORK` to `ARC-MAINNET` for live execution.
+
+---
+
+**AgentOS is functionally complete, hardened, and ready for deployment.**

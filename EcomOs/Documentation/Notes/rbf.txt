@@ -1,0 +1,394 @@
+These RFBs reveal something important:
+
+They are still thinking mostly at the **application layer**.
+
+You should build one level above them.
+
+That is your advantage.
+
+Most participants will directly build:
+
+* RFB 01 trading agents,
+* RFB 05 arbitrage bots,
+* RFB 06 social trading systems.
+
+Those are:
+
+* crowded,
+* execution-heavy,
+* difficult to differentiate,
+* and easy to commoditize.
+
+Your opportunity is:
+
+> build the infrastructure that powers all six.
+
+---
+
+# Strategic Reframe
+
+Instead of:
+
+> “Here is my trading agent.”
+
+Build:
+
+> “Here is the operating system capable of running all six RFB categories.”
+
+That is substantially more ambitious and differentiated.
+
+---
+
+# New Positioning
+
+## Suggested Name Ideas
+
+* AgoraOS
+* ArcOS
+* AgentKernel
+* EconOS
+* TreasuryOS
+* Autonomous Finance Runtime
+* AgenticOS
+
+---
+
+# Refined Product Positioning
+
+> “A runtime and operating system for autonomous financial agents.”
+
+Or:
+
+> “Infrastructure for persistent economic agents operating across markets.”
+
+---
+
+# The Key Insight
+
+All six RFBs share the same missing primitives:
+
+| Primitive                | Needed By |
+| ------------------------ | --------- |
+| Agent orchestration      | All       |
+| Treasury management      | All       |
+| Risk controls            | All       |
+| Observability            | All       |
+| Memory                   | All       |
+| Cross-platform execution | Most      |
+| Governance               | All       |
+| Reasoning traces         | All       |
+| Autonomous execution     | All       |
+
+Meaning:
+
+* the true moat is not the strategy,
+* it is the coordination infrastructure.
+
+---
+
+# Best Direction
+
+Build:
+
+## “AgentOS for Autonomous Financial Coordination”
+
+Then demonstrate:
+
+* 2–3 lightweight example agents
+
+  * not six full systems.
+
+---
+
+# Recommended Demo Stack
+
+## Core Platform
+
+The operating system itself.
+
+## Example Agents
+
+Minimal but visually strong.
+
+### 1. Prediction Market Agent
+
+Consumes:
+
+* news,
+* sentiment,
+* market odds.
+
+Produces:
+
+* opportunity score,
+* reasoning trace.
+
+---
+
+### 2. Portfolio Manager Agent
+
+Performs:
+
+* treasury allocation,
+* rebalance simulation,
+* risk adjustment.
+
+---
+
+### 3. Social Intelligence Agent
+
+Tracks:
+
+* trader wallets,
+* leaderboard changes,
+* confidence weighting.
+
+---
+
+# Why This Wins
+
+Because judges will see:
+
+| Other Teams     | Your Team                   |
+| --------------- | --------------------------- |
+| Single strategy | Entire infrastructure layer |
+| One agent       | Multi-agent runtime         |
+| UI demo         | Operational system          |
+| Trading logic   | Economic coordination       |
+| Narrow tool     | Expandable platform         |
+
+That changes perception immediately.
+
+---
+
+# Refined System Blueprint
+
+---
+
+# AGENTOS — Autonomous Economic Agent Runtime
+
+## Core Modules
+
+---
+
+## 1. Agent Runtime Kernel
+
+### Purpose
+
+Coordinate specialized financial agents.
+
+### Features
+
+* agent lifecycle management,
+* task routing,
+* event bus,
+* workflow DAGs,
+* async execution,
+* retries.
+
+### Agent Roles
+
+* Planner Agent
+* Research Agent
+* Risk Agent
+* Execution Agent
+* Monitoring Agent
+* Governance Agent
+
+---
+
+# 2. Economic Execution Layer
+
+## Purpose
+
+Handle money safely.
+
+### Features
+
+* Arc wallet integration,
+* USDC treasury,
+* policy-based execution,
+* spending permissions,
+* transaction limits,
+* approval routing.
+
+### Differentiator
+
+Agents become:
+
+* budget-aware,
+* policy-aware,
+* economically accountable.
+
+---
+
+# 3. Verifiable Reasoning Engine
+
+This is your strongest differentiator.
+
+---
+
+## Features
+
+* structured reasoning traces,
+* confidence scoring,
+* signed execution logs,
+* trace hashing,
+* replay engine.
+
+### Why It Matters
+
+Most agent systems are:
+
+* opaque,
+* non-auditable,
+* unsafe.
+
+This system is:
+
+* observable,
+* inspectable,
+* replayable.
+
+---
+
+# 4. Observability Layer
+
+## Features
+
+* real-time traces,
+* execution graph,
+* treasury flow visualization,
+* agent interaction topology,
+* latency/cost monitoring.
+
+### Inspiration
+
+* Datadog
+* LangSmith
+* Kubernetes dashboards
+* Temporal UI
+
+---
+
+# 5. Governance + Safety Layer
+
+## Features
+
+* pause/kill switch,
+* approval thresholds,
+* rollback checkpoints,
+* anomaly detection,
+* policy engine.
+
+### Critical Insight
+
+Financial agents without governance are unusable at scale.
+
+This layer makes the platform:
+
+* enterprise-capable,
+* institutional-compatible.
+
+---
+
+# 6. Memory Layer
+
+## Features
+
+* vector memory,
+* historical performance,
+* market memory,
+* strategy snapshots,
+* persistent context.
+
+---
+
+# The Demo Narrative
+
+This matters more than features.
+
+---
+
+# Demo Story
+
+## “A Network of Autonomous Economic Agents”
+
+### Flow
+
+1. News event detected.
+2. Research agent analyzes impact.
+3. Planner agent proposes action.
+4. Risk agent validates exposure.
+5. Governance checks thresholds.
+6. Execution agent simulates or executes.
+7. Treasury updates.
+8. Reasoning trace stored.
+9. Dashboard visualizes entire workflow.
+
+---
+
+# Critical Design Decision
+
+Do NOT focus on:
+
+* profitable trading performance.
+
+Focus on:
+
+* coordination,
+* safety,
+* observability,
+* economic execution.
+
+Why?
+
+Because:
+
+* nobody expects real alpha in a hackathon,
+* but infrastructure sophistication stands out immediately.
+
+---
+
+# Suggested Technical Stack
+
+| Layer           | Stack            |
+| --------------- | ---------------- |
+| Frontend        | Next.js          |
+| Backend         | Python + FastAPI |
+| Agent Framework | LangGraph        |
+| Queue           | Redis Streams    |
+| DB              | PostgreSQL       |
+| Vector DB       | pgvector         |
+| Realtime        | WebSockets       |
+| Graph UI        | React Flow       |
+| Auth            | Supabase         |
+| Infra           | Docker           |
+
+---
+
+# Architecture Principle
+
+Avoid:
+
+* “AI magic.”
+
+Emphasize:
+
+* deterministic systems,
+* observable execution,
+* operational reliability.
+
+That is how serious infrastructure gets built.
+
+---
+
+# Final Positioning Sentence
+
+Use something like:
+
+> “AgentOS is an operating system for autonomous financial agents — combining multi-agent orchestration, treasury management, verifiable reasoning, governance, and real-time observability into a unified runtime for AI-native economic systems.”
+
+That is significantly stronger than:
+
+> “AI trading platform.”

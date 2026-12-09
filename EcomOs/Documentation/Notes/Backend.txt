@@ -1,0 +1,2242 @@
+# AgentOS — Backend Architecture Blueprint
+
+## Overview
+
+AgentOS is a backend runtime and orchestration framework for autonomous economic agents.
+
+The backend is designed around:
+
+* multi-agent coordination,
+* deterministic execution,
+* treasury-aware actions,
+* verifiable reasoning,
+* event-driven workflows,
+* governance enforcement,
+* persistent memory,
+* and observability.
+
+This architecture is intentionally infrastructure-first.
+
+The system is not:
+
+* a chatbot backend,
+* a simple AI wrapper,
+* or a monolithic trading application.
+
+It is an operating runtime for persistent autonomous economic systems.
+
+---
+
+# Backend Philosophy
+
+## Design Principles
+
+### 1. Event-Driven
+
+Every action emits events.
+
+Nothing should happen silently.
+
+---
+
+### 2. Deterministic State Management
+
+All critical economic actions:
+
+* logged,
+* versioned,
+* replayable,
+* reversible where possible.
+
+---
+
+### 3. Agents Are Services
+
+Agents behave like distributed services.
+
+Each agent has:
+
+* identity,
+* memory,
+* treasury permissions,
+* execution history,
+* governance constraints.
+
+---
+
+### 4. Separation of Concerns
+
+Reasoning is separate from execution.
+
+Execution is separate from governance.
+
+Governance is separate from treasury.
+
+---
+
+### 5. Safety Before Autonomy
+
+No unrestricted execution.
+
+Every financial action:
+
+* policy checked,
+* budget checked,
+* risk scored,
+* audit logged.
+
+---
+
+# Backend High-Level Architecture
+
+```text
+┌────────────────────────────────────────────┐
+│               API GATEWAY                  │
+└────────────────────────────────────────────┘
+                    ↓
+┌────────────────────────────────────────────┐
+│           AUTH + SESSION LAYER             │
+└────────────────────────────────────────────┘
+                    ↓
+┌────────────────────────────────────────────┐
+│            ORCHESTRATION CORE              │
+│--------------------------------------------│
+│ Workflow Engine                            │
+│ Event Bus                                  │
+│ Scheduler                                  │
+│ Queue Manager                              │
+│ Runtime Coordinator                        │
+└────────────────────────────────────────────┘
+                    ↓
+┌────────────────────────────────────────────┐
+│              AGENT SERVICES                │
+│--------------------------------------------│
+│ Planner Agent                              │
+│ Research Agent                             │
+│ Risk Agent                                 │
+│ Execution Agent                            │
+│ Monitoring Agent                           │
+│ Governance Agent                           │
+└────────────────────────────────────────────┘
+                    ↓
+┌────────────────────────────────────────────┐
+│              CORE SERVICES                 │
+│--------------------------------------------│
+│ Treasury Service                           │
+│ Governance Service                         │
+│ Memory Service                             │
+│ Trace Service                              │
+│ Analytics Service                          │
+│ Notification Service                       │
+│ Policy Engine                              │
+└────────────────────────────────────────────┘
+                    ↓
+┌────────────────────────────────────────────┐
+│             DATA LAYER                     │
+│--------------------------------------------│
+│ PostgreSQL                                 │
+│ Redis                                      │
+│ Vector DB                                  │
+│ Object Storage                             │
+│ Time-Series Metrics                        │
+└────────────────────────────────────────────┘
+```
+
+---
+
+# Core Backend Stack
+
+| Layer            | Technology                    |
+| ---------------- | ----------------------------- |
+| API Framework    | Django                        |
+| Runtime Language | Python                        |
+| Agent Framework  | LangGraph                     |
+| Workflow Engine  | Temporal or custom DAG engine |
+| Queue            | Redis Streams                 |
+| Event Bus        | NATS                          |
+| Database         | PostgreSQL                    |
+| Vector Store     | pgvector                      |
+| Cache            | Redis                         |
+| Object Storage   | S3-compatible                 |
+| Metrics          | Prometheus                    |
+| Logs             | Loki                          |
+| Tracing          | OpenTelemetry                 |
+| Containers       | Docker                        |
+| Orchestration    | Kubernetes                    |
+
+---
+
+# API Gateway Layer
+
+## Responsibilities
+
+The gateway handles:
+
+* routing,
+* authentication,
+* request validation,
+* rate limiting,
+* websocket upgrades,
+* API versioning.
+
+---
+
+## Routes
+
+### Public Routes
+
+```http
+POST /auth/login
+POST /auth/register
+POST /auth/refresh
+```
+
+---
+
+### Agent Routes
+
+```http
+GET /agents
+POST /agents
+GET /agents/{id}
+PATCH /agents/{id}
+DELETE /agents/{id}
+```
+
+---
+
+### Workflow Routes
+
+```http
+POST /workflows/start
+GET /workflows/{id}
+POST /workflows/{id}/pause
+POST /workflows/{id}/resume
+POST /workflows/{id}/cancel
+```
+
+---
+
+### Treasury Routes
+
+```http
+GET /treasury/wallets
+POST /treasury/transfer
+POST /treasury/approve
+GET /treasury/history
+```
+
+---
+
+### Governance Routes
+
+```http
+GET /governance/policies
+POST /governance/policies
+POST /governance/pause-system
+POST /governance/rollback
+```
+
+---
+
+### Trace Routes
+
+```http
+GET /traces
+GET /traces/{id}
+GET /traces/workflow/{id}
+```
+
+---
+
+# Authentication Layer
+
+## Authentication Methods
+
+### User Authentication
+
+* JWT access tokens
+* refresh tokens
+* OAuth providers
+* optional wallet authentication
+
+---
+
+### Agent Authentication
+
+Each agent receives:
+
+* agent_id,
+* runtime token,
+* scoped permissions.
+
+Example:
+
+```json
+{
+  "agent_id": "risk-agent-01",
+  "permissions": [
+    "read:workflows",
+    "write:risk-evaluations"
+  ]
+}
+```
+
+---
+
+# Runtime Orchestration Core
+
+This is the brain of the backend.
+
+---
+
+# Runtime Coordinator
+
+## Responsibilities
+
+Controls:
+
+* workflow lifecycle,
+* agent execution,
+* task delegation,
+* retries,
+* failure recovery,
+* concurrency management.
+
+---
+
+## Core Functions
+
+### create_workflow()
+
+Creates workflow instance.
+
+Input:
+
+```json
+{
+  "objective": "Rebalance treasury",
+  "priority": "high"
+}
+```
+
+Actions:
+
+1. Generate workflow ID.
+2. Create execution graph.
+3. Persist initial state.
+4. Emit WORKFLOW_CREATED event.
+
+---
+
+### assign_task()
+
+Assigns tasks to agents.
+
+Logic:
+
+* check permissions,
+* check workload,
+* check dependencies,
+* dispatch event.
+
+---
+
+### monitor_workflow()
+
+Tracks:
+
+* status,
+* latency,
+* failures,
+* execution cost,
+* governance violations.
+
+---
+
+### recover_failed_workflow()
+
+Recovery flow:
+
+1. Load checkpoint.
+2. Restore state.
+3. Requeue unfinished tasks.
+4. Notify monitoring system.
+
+---
+
+# Workflow Engine
+
+## Responsibilities
+
+Handles:
+
+* DAG execution,
+* task dependencies,
+* retries,
+* timeouts,
+* branching logic.
+
+---
+
+## Workflow State Machine
+
+```text
+CREATED
+↓
+QUEUED
+↓
+RUNNING
+↓
+WAITING_APPROVAL
+↓
+EXECUTING
+↓
+COMPLETED
+```
+
+Failure states:
+
+```text
+FAILED
+PAUSED
+ROLLED_BACK
+KILLED
+```
+
+---
+
+## Workflow Components
+
+### Nodes
+
+Individual tasks.
+
+### Edges
+
+Dependency relationships.
+
+### Conditions
+
+Execution branching rules.
+
+### Checkpoints
+
+Rollback restore points.
+
+---
+
+# Event Bus Layer
+
+## Responsibilities
+
+All services communicate through events.
+
+---
+
+## Event Types
+
+### Workflow Events
+
+```text
+WORKFLOW_CREATED
+WORKFLOW_STARTED
+WORKFLOW_COMPLETED
+WORKFLOW_FAILED
+```
+
+---
+
+### Agent Events
+
+```text
+AGENT_ASSIGNED
+AGENT_COMPLETED
+AGENT_FAILED
+```
+
+---
+
+### Treasury Events
+
+```text
+TRANSFER_REQUESTED
+TRANSFER_APPROVED
+TRANSFER_EXECUTED
+```
+
+---
+
+### Governance Events
+
+```text
+POLICY_VIOLATION
+SYSTEM_PAUSED
+ROLLBACK_TRIGGERED
+```
+
+---
+
+## Event Schema
+
+```json
+{
+  "event_id": "",
+  "event_type": "",
+  "workflow_id": "",
+  "timestamp": "",
+  "payload": {}
+}
+```
+
+---
+
+# Queue Layer
+
+## Responsibilities
+
+Manages:
+
+* async execution,
+* retries,
+* backpressure,
+* delayed jobs.
+
+---
+
+## Queue Types
+
+### High Priority Queue
+
+Financial execution.
+
+### Research Queue
+
+Data ingestion.
+
+### Governance Queue
+
+Approval workflows.
+
+### Retry Queue
+
+Failed task recovery.
+
+---
+
+# Agent Service Layer
+
+Each agent is an isolated execution service.
+
+---
+
+# Planner Agent Service
+
+## Responsibilities
+
+Transforms objectives into executable workflows.
+
+---
+
+## Functions
+
+### decompose_objective()
+
+Input:
+
+```json
+{
+  "objective": "Optimize treasury allocation"
+}
+```
+
+Output:
+
+```json
+{
+  "tasks": [
+    "market_research",
+    "risk_assessment",
+    "allocation_strategy",
+    "execution"
+  ]
+}
+```
+
+---
+
+### prioritize_tasks()
+
+Scores tasks based on:
+
+* urgency,
+* cost,
+* risk,
+* expected value.
+
+---
+
+### generate_execution_graph()
+
+Creates DAG structure.
+
+---
+
+# Research Agent Service
+
+## Responsibilities
+
+Collects and processes external intelligence.
+
+---
+
+## Data Sources
+
+### Market APIs
+
+* Alpaca
+* Hyperliquid
+* CoinGecko
+* Polygon
+
+### News Sources
+
+* RSS
+* X/Twitter ingestion
+* Reddit
+* financial news APIs
+
+### Onchain Sources
+
+* DeFiLlama
+* DEX analytics
+* whale tracking
+
+---
+
+## Functions
+
+### ingest_market_data()
+
+Pipeline:
+
+1. Fetch data.
+2. Normalize format.
+3. Validate freshness.
+4. Cache response.
+5. Emit MARKET_DATA_UPDATED.
+
+---
+
+### analyze_sentiment()
+
+Output:
+
+```json
+{
+  "sentiment": "bullish",
+  "confidence": 0.82
+}
+```
+
+---
+
+### generate_signal()
+
+Creates:
+
+* opportunity score,
+* reasoning trace,
+* recommended action.
+
+---
+
+# Risk Agent Service
+
+## Responsibilities
+
+Protects treasury and execution integrity.
+
+---
+
+## Core Functions
+
+### calculate_risk_score()
+
+Factors:
+
+* volatility,
+* liquidity,
+* exposure,
+* strategy concentration,
+* protocol trust.
+
+Output:
+
+```json
+{
+  "risk_score": 0.31,
+  "status": "approved"
+}
+```
+
+---
+
+### validate_transaction()
+
+Checks:
+
+* spending limits,
+* blocked contracts,
+* max slippage,
+* treasury exposure.
+
+---
+
+### anomaly_detection()
+
+Detects:
+
+* unusual spending,
+* abnormal execution frequency,
+* rogue agent behavior.
+
+---
+
+# Execution Agent Service
+
+## Responsibilities
+
+Performs economic actions.
+
+---
+
+## Core Functions
+
+### execute_transfer()
+
+Flow:
+
+1. Validate policy.
+2. Check treasury balance.
+3. Simulate transaction.
+4. Execute transaction.
+5. Store transaction hash.
+6. Emit TRANSFER_EXECUTED.
+
+---
+
+### execute_trade()
+
+Steps:
+
+1. Retrieve signal.
+2. Check risk constraints.
+3. Calculate size.
+4. Route to execution venue.
+5. Monitor slippage.
+6. Confirm settlement.
+
+---
+
+### bridge_assets()
+
+Cross-chain flow.
+
+---
+
+# Monitoring Agent Service
+
+## Responsibilities
+
+Observes runtime health.
+
+---
+
+## Metrics
+
+Tracks:
+
+* latency,
+* failure rate,
+* treasury utilization,
+* queue pressure,
+* token costs.
+
+---
+
+## Functions
+
+### detect_stalled_workflows()
+
+### detect_high_failure_rate()
+
+### emit_alert()
+
+---
+
+# Governance Agent Service
+
+## Responsibilities
+
+Enforces policy constraints.
+
+---
+
+## Functions
+
+### evaluate_policy()
+
+Checks:
+
+* approval thresholds,
+* treasury exposure,
+* restricted protocols,
+* operational limits.
+
+---
+
+### request_human_approval()
+
+Escalates high-risk actions.
+
+---
+
+### trigger_pause()
+
+Emergency shutdown.
+
+---
+
+# Treasury Service
+
+## Responsibilities
+
+Handles:
+
+* wallets,
+* balances,
+* transfers,
+* accounting,
+* approvals.
+
+---
+
+## Wallet Model
+
+### Treasury Wallets
+
+Types:
+
+* master treasury,
+* operational treasury,
+* strategy treasury,
+* escrow treasury.
+
+---
+
+## Functions
+
+### create_wallet()
+
+### allocate_budget()
+
+### transfer_funds()
+
+### freeze_wallet()
+
+### calculate_exposure()
+
+---
+
+## Spending Policies
+
+Example:
+
+```yaml
+max_daily_spend: 10000
+max_single_tx: 2500
+allowed_protocols:
+  - hyperliquid
+  - uniswap
+blocked_protocols:
+  - unknown-dex
+```
+
+---
+
+# Governance Service
+
+## Responsibilities
+
+Controls runtime permissions and safety.
+
+---
+
+## Governance Rules
+
+### Auto Approval
+
+Low-risk actions.
+
+### Manual Approval
+
+Large treasury movements.
+
+### Emergency Pause
+
+System-wide freeze.
+
+---
+
+## Functions
+
+### create_policy()
+
+### update_policy()
+
+### evaluate_action()
+
+### rollback_workflow()
+
+---
+
+# Memory Service
+
+## Responsibilities
+
+Persistent intelligence storage.
+
+---
+
+## Memory Types
+
+### Short-Term Memory
+
+Recent execution context.
+
+### Long-Term Memory
+
+Historical reasoning.
+
+### Episodic Memory
+
+Past workflows.
+
+### Semantic Memory
+
+Embedded knowledge.
+
+---
+
+## Functions
+
+### store_memory()
+
+### retrieve_context()
+
+### embed_reasoning_trace()
+
+### snapshot_state()
+
+---
+
+# Trace Service
+
+## Responsibilities
+
+Stores reasoning and execution traces.
+
+---
+
+## Trace Components
+
+### Reasoning Trace
+
+Contains:
+
+* agent reasoning,
+* confidence,
+* input context,
+* decisions.
+
+---
+
+### Execution Trace
+
+Contains:
+
+* API calls,
+* wallet actions,
+* retries,
+* errors,
+* latency.
+
+---
+
+## Functions
+
+### create_trace()
+
+### hash_trace()
+
+### anchor_trace()
+
+### replay_trace()
+
+---
+
+# Analytics Service
+
+## Responsibilities
+
+Measures system performance.
+
+---
+
+## Metrics
+
+### Financial Metrics
+
+* PnL
+* exposure
+* treasury utilization
+
+### Runtime Metrics
+
+* latency
+* throughput
+* failure rate
+
+### Agent Metrics
+
+* accuracy
+* confidence quality
+* governance violations
+
+---
+
+## Functions
+
+### calculate_agent_score()
+
+### compute_risk_exposure()
+
+### generate_performance_report()
+
+---
+
+# Database Layer
+
+# PostgreSQL Schema
+
+---
+
+## agents
+
+```sql
+id
+name
+type
+status
+permissions
+wallet_id
+created_at
+updated_at
+```
+
+---
+
+## workflows
+
+```sql
+id
+objective
+status
+priority
+created_by
+started_at
+completed_at
+```
+
+---
+
+## workflow_tasks
+
+```sql
+id
+workflow_id
+agent_id
+status
+input_payload
+output_payload
+```
+
+---
+
+## reasoning_traces
+
+```sql
+id
+workflow_id
+agent_id
+trace_hash
+confidence
+reasoning
+created_at
+```
+
+---
+
+## treasury_transactions
+
+```sql
+id
+wallet_id
+amount
+asset
+status
+tx_hash
+created_at
+```
+
+---
+
+## governance_events
+
+```sql
+id
+event_type
+workflow_id
+severity
+payload
+created_at
+```
+
+---
+
+## execution_logs
+
+```sql
+id
+workflow_id
+service
+log_level
+message
+metadata
+created_at
+```
+
+---
+
+# Redis Layer
+
+## Responsibilities
+
+Used for:
+
+* queues,
+* caching,
+* locks,
+* rate limiting,
+* ephemeral runtime state.
+
+---
+
+# Object Storage
+
+## Stores
+
+* reasoning archives,
+* workflow snapshots,
+* large logs,
+* historical datasets.
+
+---
+
+# Observability Stack
+
+# OpenTelemetry
+
+Used for:
+
+* distributed tracing,
+* service correlation,
+* latency tracking.
+
+---
+
+# Prometheus
+
+Metrics collection.
+
+---
+
+# Loki
+
+Centralized logs.
+
+---
+
+# Grafana
+
+Dashboards:
+
+* workflow latency,
+* treasury activity,
+* agent performance,
+* error rates.
+
+---
+
+# Security Architecture
+
+## Security Layers
+
+### API Security
+
+* JWT validation
+* rate limiting
+* IP restrictions
+
+---
+
+### Treasury Security
+
+* multisig
+* transaction simulation
+* withdrawal cooldowns
+
+---
+
+### Runtime Security
+
+* sandboxed execution
+* scoped permissions
+* isolated containers
+
+---
+
+### Secret Management
+
+* Vault
+* environment isolation
+* encrypted secrets
+
+---
+
+# Failure Recovery Architecture
+
+## Recovery Strategies
+
+### Retry Strategy
+
+Exponential backoff.
+
+### Checkpoint Recovery
+
+Restore workflow state.
+
+### Treasury Recovery
+
+Freeze affected wallets.
+
+### Agent Isolation
+
+Disable compromised agents.
+
+---
+
+# Deployment Architecture
+
+# Services
+
+Each service deployed independently.
+
+Example:
+
+```text
+agent-service
+risk-service
+treasury-service
+memory-service
+trace-service
+```
+
+---
+
+# Kubernetes Deployment
+
+## Namespaces
+
+### runtime
+
+### treasury
+
+### observability
+
+### governance
+
+---
+
+# Scaling Strategy
+
+## Horizontal Scaling
+
+Scale:
+
+* agents,
+* queues,
+* research ingestion.
+
+---
+
+## Vertical Scaling
+
+Increase:
+
+* inference resources,
+* memory retrieval throughput.
+
+---
+
+# Suggested MVP Scope
+
+Do NOT build everything initially.
+
+---
+
+# MVP Backend Scope
+
+## Required
+
+### Runtime Coordinator
+
+### Planner Agent
+
+### Research Agent
+
+### Risk Agent
+
+### Execution Agent
+
+### Treasury Service
+
+### Governance Service
+
+### Trace Service
+
+### PostgreSQL
+
+### Redis
+
+### Websocket Events
+
+---
+
+# MVP Demo Flow
+
+1. Research agent detects event.
+2. Planner agent generates workflow.
+3. Risk agent evaluates.
+4. Governance approves.
+5. Execution agent simulates trade.
+6. Treasury updates.
+7. Trace stored.
+8. UI visualizes graph.
+
+---
+
+# Long-Term Evolution
+
+## Future Modules
+
+### Agent Marketplace
+
+Deploy reusable agents.
+
+### Reputation Layer
+
+Cross-platform agent identity.
+
+### Autonomous Organizations
+
+AI-managed operational entities.
+
+### Machine Payroll
+
+Recurring stablecoin payments.
+
+### Economic Simulations
+
+Agent stress testing.
+
+### Agent Communication Protocol
+
+Standardized inter-agent coordination.
+
+---
+
+# External APIs and Integrations
+
+# Philosophy
+
+External APIs should be treated as:
+
+* unreliable,
+* rate-limited,
+* eventually inconsistent,
+* and potentially malicious.
+
+Never couple critical runtime logic directly to third-party APIs.
+
+All external integrations should pass through:
+
+* adapters,
+* validators,
+* normalizers,
+* and caching layers.
+
+---
+
+# API Layer Classification
+
+| Layer               | Purpose                         | External APIs Needed |
+| ------------------- | ------------------------------- | -------------------- |
+| Research Layer      | Intelligence gathering          | Yes                  |
+| Execution Layer     | Trade + settlement execution    | Yes                  |
+| Treasury Layer      | Wallets + balances + blockchain | Yes                  |
+| Governance Layer    | Optional compliance/risk feeds  | Optional             |
+| Memory Layer        | Embeddings/models               | Optional             |
+| Observability Layer | Usually internal only           | Rare                 |
+| Runtime Layer       | Internal orchestration          | No                   |
+
+---
+
+# 1. Research Layer APIs
+
+The Research Layer is the most API-heavy component.
+
+Its responsibility is:
+
+* ingesting information,
+* normalizing data,
+* generating intelligence,
+* producing signals,
+* and enriching reasoning.
+
+---
+
+# Research API Categories
+
+| Category               | Purpose                          |
+| ---------------------- | -------------------------------- |
+| Market Data APIs       | Prices, candles, orderbooks      |
+| Onchain APIs           | Wallets, transactions, liquidity |
+| News APIs              | Macroeconomic/news ingestion     |
+| Social APIs            | Sentiment + narrative tracking   |
+| Prediction Market APIs | Odds and market positions        |
+| Analytics APIs         | DeFi metrics and protocol data   |
+| AI APIs                | Summarization/reasoning          |
+
+---
+
+# A. Market Data APIs
+
+## Purpose
+
+Used for:
+
+* price feeds,
+* OHLCV data,
+* volume,
+* orderbooks,
+* funding rates,
+* open interest.
+
+---
+
+## Recommended APIs
+
+### Alpaca
+
+Purpose:
+
+* equities,
+* crypto market data,
+* brokerage execution.
+
+Used By:
+
+* Research Agent
+* Execution Agent
+
+Endpoints Used:
+
+```text
+/v2/stocks/bars
+/v2/stocks/quotes
+/v2/positions
+/v2/orders
+```
+
+---
+
+### Hyperliquid API
+
+Purpose:
+
+* perpetual futures data,
+* funding rates,
+* whale tracking,
+* leaderboard intelligence.
+
+Used By:
+
+* Research Agent
+* Social Intelligence Agent
+
+Key Data:
+
+* open interest,
+* liquidation zones,
+* top traders.
+
+---
+
+### CoinGecko API
+
+Purpose:
+
+* token metadata,
+* pricing,
+* market caps,
+* trending assets.
+
+Used By:
+
+* Research Agent
+
+---
+
+### Polygon.io
+
+Purpose:
+
+* low-latency financial market data.
+
+Used By:
+
+* Research Agent
+* Analytics Service
+
+---
+
+# B. Onchain APIs
+
+## Purpose
+
+Used for:
+
+* wallet tracking,
+* token transfers,
+* smart contract state,
+* whale activity,
+* liquidity movement.
+
+---
+
+## Recommended APIs
+
+### Alchemy
+
+Purpose:
+
+* blockchain RPC infrastructure.
+
+Used By:
+
+* Treasury Service
+* Execution Agent
+* Monitoring Agent
+
+Capabilities:
+
+* wallet balances,
+* transaction history,
+* contract reads,
+* websocket subscriptions.
+
+---
+
+### QuickNode
+
+Alternative RPC provider.
+
+---
+
+### Moralis
+
+Purpose:
+
+* wallet analytics,
+* NFT/token balances,
+* onchain indexing.
+
+Used By:
+
+* Research Layer
+* Analytics Service
+
+---
+
+### DeBank API
+
+Purpose:
+
+* DeFi portfolio tracking.
+
+Used By:
+
+* Social Intelligence Agent
+
+---
+
+# C. News Intelligence APIs
+
+## Purpose
+
+Used for:
+
+* macro news,
+* market-moving events,
+* geopolitical monitoring.
+
+---
+
+## Recommended APIs
+
+### NewsAPI
+
+Purpose:
+
+* news aggregation.
+
+Used By:
+
+* Research Agent
+
+---
+
+### Financial Modeling Prep
+
+Purpose:
+
+* earnings,
+* SEC filings,
+* company fundamentals.
+
+Used By:
+
+* Research Agent
+
+---
+
+### GDELT
+
+Purpose:
+
+* geopolitical event intelligence.
+
+Very important for:
+
+* prediction markets,
+* macro analysis.
+
+Used By:
+
+* Prediction Market Agent
+
+---
+
+### RSS Aggregation Layer
+
+Custom ingestion system.
+
+Purpose:
+
+* crypto news,
+* blogs,
+* governance forums,
+* protocol announcements.
+
+---
+
+# D. Social Intelligence APIs
+
+## Purpose
+
+Track:
+
+* narratives,
+* sentiment,
+* trader positioning,
+* emerging trends.
+
+---
+
+## Recommended APIs
+
+### X/Twitter API
+
+Purpose:
+
+* sentiment analysis,
+* influencer tracking,
+* narrative detection.
+
+Used By:
+
+* Research Agent
+* Social Trading Intelligence Agent
+
+---
+
+### Reddit API
+
+Purpose:
+
+* retail sentiment,
+* trend analysis.
+
+Used By:
+
+* Research Agent
+
+---
+
+### Discord Bots/Webhooks
+
+Purpose:
+
+* governance monitoring,
+* community intelligence.
+
+---
+
+### Telegram APIs
+
+Purpose:
+
+* crypto signal ingestion,
+* whale alerts.
+
+---
+
+# E. Prediction Market APIs
+
+## Purpose
+
+Used for:
+
+* odds ingestion,
+* market probabilities,
+* arbitrage detection.
+
+---
+
+## Recommended APIs
+
+### Polymarket API
+
+Used By:
+
+* Prediction Market Agent
+
+Capabilities:
+
+* market odds,
+* liquidity,
+* event pricing.
+
+---
+
+### Kalshi API
+
+Purpose:
+
+* regulated prediction markets.
+
+---
+
+# F. DeFi Analytics APIs
+
+## Purpose
+
+Track:
+
+* liquidity,
+* protocol TVL,
+* token flows,
+* yield opportunities.
+
+---
+
+## Recommended APIs
+
+### DeFiLlama
+
+Critical API.
+
+Used By:
+
+* Research Agent
+* Portfolio Agent
+
+Data:
+
+* TVL,
+* protocol growth,
+* chain activity.
+
+---
+
+### Dune Analytics API
+
+Purpose:
+
+* custom blockchain analytics.
+
+---
+
+### DexScreener
+
+Purpose:
+
+* DEX liquidity,
+* token pairs,
+* volume.
+
+---
+
+# G. AI APIs
+
+## Purpose
+
+Used for:
+
+* reasoning,
+* summarization,
+* embeddings,
+* classification.
+
+---
+
+## Recommended APIs
+
+### OpenAI API
+
+Used For:
+
+* reasoning,
+* summarization,
+* classification,
+* structured outputs.
+
+Used By:
+
+* Planner Agent
+* Research Agent
+* Governance Agent
+
+---
+
+### Anthropic API
+
+Used For:
+
+* long-context reasoning,
+* governance analysis,
+* safety evaluation.
+
+---
+
+### OpenRouter
+
+Purpose:
+
+* model routing layer.
+
+Allows:
+
+* dynamic model switching,
+* cost optimization.
+
+---
+
+### Voyage AI / Jina AI
+
+Purpose:
+
+* embeddings.
+
+Used By:
+
+* Memory Service
+
+---
+
+# 2. Treasury Layer APIs
+
+# Purpose
+
+Used for:
+
+* blockchain interaction,
+* stablecoin settlement,
+* balances,
+* transaction execution.
+
+---
+
+# Treasury Integrations
+
+## Arc Chain RPC
+
+Critical integration.
+
+Used For:
+
+* wallet management,
+* transactions,
+* treasury accounting.
+
+---
+
+## Circle APIs
+
+Very important.
+
+Purpose:
+
+* USDC settlement,
+* programmable wallets,
+* stablecoin infrastructure.
+
+Used By:
+
+* Treasury Service
+* Execution Agent
+
+Capabilities:
+
+* wallet APIs,
+* payment APIs,
+* transfers.
+
+---
+
+## Safe (Gnosis Safe)
+
+Purpose:
+
+* multisig treasury management.
+
+Used By:
+
+* Governance Layer
+
+---
+
+# 3. Execution Layer APIs
+
+# Purpose
+
+Used for:
+
+* executing trades,
+* routing orders,
+* swaps,
+* bridging.
+
+---
+
+# Recommended APIs
+
+## Hyperliquid
+
+Perpetual futures execution.
+
+---
+
+## Uniswap SDK/API
+
+DEX execution.
+
+---
+
+## 0x API
+
+Trade routing.
+
+Used For:
+
+* best execution,
+* liquidity aggregation.
+
+---
+
+## Li.Fi API
+
+Cross-chain bridging.
+
+---
+
+## Socket API
+
+Cross-chain execution routing.
+
+---
+
+# 4. Governance Layer APIs
+
+Mostly internal.
+
+Optional external integrations:
+
+---
+
+## Chainalysis
+
+Compliance monitoring.
+
+---
+
+## TRM Labs
+
+Wallet risk scoring.
+
+---
+
+## Blockaid
+
+Transaction simulation and exploit detection.
+
+Very useful.
+
+---
+
+# 5. Memory Layer APIs
+
+# Purpose
+
+Embedding generation and semantic retrieval.
+
+---
+
+## OpenAI Embeddings
+
+Used For:
+
+* vector memory.
+
+---
+
+## Voyage AI
+
+High-quality retrieval embeddings.
+
+---
+
+## Cohere Embeddings
+
+Alternative embedding provider.
+
+---
+
+# 6. Observability Layer APIs
+
+Mostly internal.
+
+---
+
+# Internal Observability Stack
+
+| Tool          | Purpose             |
+| ------------- | ------------------- |
+| OpenTelemetry | Distributed tracing |
+| Prometheus    | Metrics             |
+| Grafana       | Dashboards          |
+| Loki          | Logs                |
+| Sentry        | Error monitoring    |
+
+---
+
+# API Integration Architecture
+
+# Never Call External APIs Directly
+
+All APIs should go through:
+
+```text
+Agent
+↓
+Adapter Layer
+↓
+Normalizer
+↓
+Cache Layer
+↓
+External API
+```
+
+---
+
+# Adapter Layer
+
+Purpose:
+
+* abstract providers,
+* simplify swapping vendors.
+
+Example:
+
+```python
+class MarketDataProvider:
+    async def get_price(self, symbol):
+        pass
+```
+
+Then:
+
+```python
+class AlpacaProvider(MarketDataProvider)
+class PolygonProvider(MarketDataProvider)
+```
+
+---
+
+# Normalization Layer
+
+Problem:
+Every API returns different schemas.
+
+Normalize into unified structures.
+
+Example:
+
+```json
+{
+  "symbol": "BTC",
+  "price": 104000,
+  "volume_24h": 22000000,
+  "source": "alpaca"
+}
+```
+
+---
+
+# API Reliability Layer
+
+# Critical Features
+
+## Retry Logic
+
+Exponential backoff.
+
+---
+
+## Circuit Breakers
+
+Disable unstable providers.
+
+---
+
+## Failover Providers
+
+Fallback APIs.
+
+Example:
+
+```text
+Primary: Alpaca
+Fallback: Polygon
+Fallback: CoinGecko
+```
+
+---
+
+## Caching
+
+Redis cache layer.
+
+Reduces:
+
+* latency,
+* rate limits,
+* API costs.
+
+---
+
+# Recommended MVP API Stack
+
+Keep MVP simple.
+
+---
+
+# MVP APIs
+
+## Core Required
+
+| Purpose            | API         |
+| ------------------ | ----------- |
+| LLM reasoning      | OpenAI      |
+| Embeddings         | Voyage AI   |
+| Market data        | Alpaca      |
+| Onchain RPC        | Alchemy     |
+| Prediction markets | Polymarket  |
+| DeFi analytics     | DeFiLlama   |
+| Social sentiment   | Twitter/X   |
+| Treasury           | Circle APIs |
+| Trade execution    | Hyperliquid |
+
+---
+
+# Strong Recommendation
+
+Do NOT integrate:
+
+* 20 APIs initially,
+* too many chains,
+* too many exchanges.
+
+The architecture matters more than breadth.
+
+A clean:
+
+* orchestration layer,
+* treasury layer,
+* reasoning layer,
+* and observability layer
+
+is far more important than massive API coverage.
+
+---
+
+# Final Architectural Insight
+
+The moat is not:
+
+* the model,
+* the trading strategy,
+* or the prompt.
+
+The moat is:
+
+* orchestration,
+* observability,
+* governance,
+* treasury coordination,
+* and operational reliability.
+
+That is what transforms AI agents from demos into infrastructure.
